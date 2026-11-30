@@ -2,7 +2,7 @@
 // checkin.js — QR scanner + check-in logic
 // ============================================================
 
-// ⚠️ REPLACE this with your deployed Apps Script web app URL
+// Apps Script web app URL
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWdmGBv1rt87rPZZJ_sMAvxx45XzuKabR9OZUGcEbRkx8uoj_W2gAAJBUHrkxkVzVGkA/exec";
 
 const resultDiv = document.getElementById("scan-result");
@@ -18,6 +18,7 @@ scanner.start(
 ).catch(err => {
   resultDiv.textContent = "⚠️ Camera error: " + err;
   resultDiv.className   = "red";
+  resultDiv.style.display = "block";
 });
 
 // Called every time a QR code is successfully read
@@ -30,10 +31,11 @@ async function onScanSuccess(ticketId) {
   resultDiv.style.display = "block";
 
   try {
-    // Send ticket ID to Apps Script for check-in
+    // GET request works fine with CORS for Apps Script (no redirect issue)
     const url = WEB_APP_URL + "?action=checkin&ticket=" + encodeURIComponent(ticketId);
-    const res = await fetch(url);
-    const data = await res.json();
+    const res = await fetch(url, { redirect: "follow" });
+    const text = await res.text();
+    const data = JSON.parse(text);
 
     if (data.status === "checked_in") {
       resultDiv.textContent = "✅ Checked In: " + data.name;
@@ -53,4 +55,3 @@ async function onScanSuccess(ticketId) {
   // Allow next scan after 3 seconds
   setTimeout(() => { isProcessing = false; }, 3000);
 }
-

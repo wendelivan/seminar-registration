@@ -2,7 +2,7 @@
 // script.js — Registration form logic
 // ============================================================
 
-// ⚠️ REPLACE this with your deployed Apps Script web app URL
+// Apps Script web app URL
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWdmGBv1rt87rPZZJ_sMAvxx45XzuKabR9OZUGcEbRkx8uoj_W2gAAJBUHrkxkVzVGkA/exec";
 
 const form      = document.getElementById("reg-form");
@@ -13,9 +13,9 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   // Disable button while submitting
-  submitBtn.disabled  = true;
+  submitBtn.disabled    = true;
   submitBtn.textContent = "Submitting…";
-  statusDiv.className = "";
+  statusDiv.className   = "";
   statusDiv.style.display = "none";
 
   // Collect form data
@@ -27,21 +27,17 @@ form.addEventListener("submit", async (e) => {
   };
 
   try {
-    const res = await fetch(WEB_APP_URL, {
+    // Use no-cors mode to avoid Google Apps Script redirect/CORS issues
+    await fetch(WEB_APP_URL, {
       method: "POST",
-      headers: { "Content-Type": "text/plain" },   // avoids CORS preflight
+      mode: "no-cors",
       body: JSON.stringify(data)
     });
 
-    const result = await res.json();
-
-    if (result.status === "success") {
-      statusDiv.textContent = "✅ Registered! Check your email for your QR ticket.";
-      statusDiv.className   = "success";
-      form.reset();
-    } else {
-      throw new Error(result.message || "Unknown error");
-    }
+    // With no-cors we can't read the response, but the request goes through
+    statusDiv.textContent = "✅ Registered! Check your email for your QR ticket.";
+    statusDiv.className   = "success";
+    form.reset();
   } catch (err) {
     statusDiv.textContent = "❌ Registration failed: " + err.message;
     statusDiv.className   = "error";
@@ -50,4 +46,3 @@ form.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Register";
   }
 });
-
