@@ -18,19 +18,17 @@ form.addEventListener("submit", async (e) => {
   statusDiv.className   = "";
   statusDiv.style.display = "none";
 
-  // Collect form data
-  const data = {
-    name:         document.getElementById("name").value.trim(),
-    email:        document.getElementById("email").value.trim(),
-    organization: document.getElementById("org").value.trim(),
-    contact:      document.getElementById("contact").value.trim()
-  };
+  // Collect form data as URL-encoded (FormData avoids CORS preflight)
+  const formData = new FormData();
+  formData.append("name",         document.getElementById("name").value.trim());
+  formData.append("email",        document.getElementById("email").value.trim());
+  formData.append("organization", document.getElementById("org").value.trim());
+  formData.append("contact",      document.getElementById("contact").value.trim());
 
   try {
-    const res  = await fetch(WEB_APP_URL, {
+    const res = await fetch(WEB_APP_URL, {
       method: "POST",
-      body: JSON.stringify(data),
-      redirect: "follow"
+      body: formData
     });
 
     const text   = await res.text();

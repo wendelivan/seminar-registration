@@ -13,7 +13,14 @@ var SEMINAR_DETAILS = "December 2026 · Manila";
 // ============================================================
 function doPost(e) {
   try {
-    var body = JSON.parse(e.postData.contents);
+    // Support both JSON body and form parameters
+    var body;
+    if (e.parameter && e.parameter.name) {
+      body = e.parameter;
+    } else {
+      body = JSON.parse(e.postData.contents);
+    }
+
     var sheet = getOrCreateSheet();
 
     // Generate a unique Ticket ID: SEM-XXXXXX
@@ -59,17 +66,16 @@ function handleCheckin(ticketId) {
   var sheet = getOrCreateSheet();
   var data  = sheet.getDataRange().getValues();
 
-  for (var i = 1; i < data.length; i++) {        // skip header row
-    if (data[i][1] === ticketId) {                // column B = Ticket ID
-      var currentStatus = data[i][6];             // column G = Status
+  for (var i = 1; i < data.length; i++) {
+    if (data[i][1] === ticketId) {
+      var currentStatus = data[i][6];
 
       if (currentStatus === "Checked In") {
         return jsonResponse({ status: "already" });
       }
 
-      // Update status and add check-in timestamp
-      sheet.getRange(i + 1, 7).setValue("Checked In");          // col G
-      sheet.getRange(i + 1, 8).setValue(new Date());            // col H = check-in time
+      sheet.getRange(i + 1, 7).setValue("Checked In");
+      sheet.getRange(i + 1, 8).setValue(new Date());
 
       return jsonResponse({ status: "checked_in", name: data[i][2] });
     }
@@ -109,7 +115,6 @@ function sendConfirmationEmail(name, email, ticketId) {
 // Helpers
 // ============================================================
 
-// Get the sheet (create with headers if it doesn't exist)
 function getOrCreateSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
@@ -122,7 +127,6 @@ function getOrCreateSheet() {
   return sheet;
 }
 
-// Generate a random alphanumeric string of given length
 function generateId(len) {
   var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   var id = "";
@@ -132,10 +136,8 @@ function generateId(len) {
   return id;
 }
 
-// Return a JSON response (for both doGet and doPost)
 function jsonResponse(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
