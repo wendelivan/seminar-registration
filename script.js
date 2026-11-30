@@ -27,17 +27,22 @@ form.addEventListener("submit", async (e) => {
   };
 
   try {
-    // Use no-cors mode to avoid Google Apps Script redirect/CORS issues
-    await fetch(WEB_APP_URL, {
+    const res  = await fetch(WEB_APP_URL, {
       method: "POST",
-      mode: "no-cors",
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      redirect: "follow"
     });
 
-    // With no-cors we can't read the response, but the request goes through
-    statusDiv.textContent = "✅ Registered! Check your email for your QR ticket.";
-    statusDiv.className   = "success";
-    form.reset();
+    const text   = await res.text();
+    const result = JSON.parse(text);
+
+    if (result.status === "success") {
+      statusDiv.textContent = "✅ Registered! Check your email for your QR ticket.";
+      statusDiv.className   = "success";
+      form.reset();
+    } else {
+      throw new Error(result.message || "Unknown error");
+    }
   } catch (err) {
     statusDiv.textContent = "❌ Registration failed: " + err.message;
     statusDiv.className   = "error";
