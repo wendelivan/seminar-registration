@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminar Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Seminar on Web Development</h1>
+    <p>December 2026 · Manila</p>
+  </header>
+
+  <div class="container">
+    <form id="reg-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required placeholder="Juan Dela Cruz" />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required placeholder="juan@example.com" />
+
+      <label for="org">Organization</label>
+      <input type="text" id="org" name="organization" required placeholder="Manila IT Society" />
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" name="contact" required placeholder="0917 123 4567" />
+
+      <button type="submit" id="submit-btn">Register</button>
+    </form>
+
+    <!-- Status message shown after submission -->
+    <div id="status"></div>
+
+    <a href="checkin.html" class="nav-link">🔒 Staff: Go to Check-in Scanner →</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

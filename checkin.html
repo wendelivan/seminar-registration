@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check-in Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- html5-qrcode library from CDN -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>🎟️ Check-in Scanner</h1>
+    <p>Scan attendee QR codes</p>
+  </header>
+
+  <div class="container">
+    <!-- Camera viewfinder -->
+    <div id="reader"></div>
+
+    <!-- Scan result message -->
+    <div id="scan-result"></div>
+
+    <a href="index.html" class="nav-link">← Back to Registration</a>
+  </div>
+
+  <script src="checkin.js"></script>
+</body>
+</html>
