@@ -3,7 +3,7 @@
 // ============================================================
 
 // ⚠️ REPLACE this with your deployed Apps Script web app URL
-const WEB_APP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWdmGBv1rt87rPZZJ_sMAvxx45XzuKabR9OZUGcEbRkx8uoj_W2gAAJBUHrkxkVzVGkA/exec";
 
 const form      = document.getElementById("reg-form");
 const submitBtn = document.getElementById("submit-btn");
@@ -50,3 +50,4 @@ form.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Register";
   }
 });
+

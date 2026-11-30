@@ -84,3 +84,4 @@ seminar-registration/
 | Maria Santos    | maria.santos@example.com   | Bayanihan Tech Club  | 0918 234 5678   |
 | Jose Reyes      | jose.reyes@example.com     | Luzon Dev Community  | 0919 345 6789   |
 | Ana Garcia      | ana.garcia@example.com     | Pinoy Coders Org     | 0920 456 7890   |
+

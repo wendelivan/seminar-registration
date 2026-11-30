@@ -3,7 +3,7 @@
 // ============================================================
 
 // ⚠️ REPLACE this with your deployed Apps Script web app URL
-const WEB_APP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyWdmGBv1rt87rPZZJ_sMAvxx45XzuKabR9OZUGcEbRkx8uoj_W2gAAJBUHrkxkVzVGkA/exec";
 
 const resultDiv = document.getElementById("scan-result");
 let isProcessing = false;   // prevent duplicate scans
@@ -53,3 +53,4 @@ async function onScanSuccess(ticketId) {
   // Allow next scan after 3 seconds
   setTimeout(() => { isProcessing = false; }, 3000);
 }
+
